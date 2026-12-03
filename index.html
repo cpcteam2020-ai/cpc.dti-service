@@ -29,10 +29,11 @@ h1,h2,h3{font-family:Prompt,"IBM Plex Sans Thai",sans-serif;line-height:1.25;mar
 h1{font-size:clamp(32px,5vw,52px)}h2{font-size:clamp(24px,3vw,32px)}h3{font-size:18px}
 p{margin:0}a{color:inherit}
 .bgfx{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
-.bgfx i{position:absolute;border-radius:50%;filter:blur(70px);opacity:light-dark(.75,.5);animation:drift 22s ease-in-out infinite alternate}
+.bgfx i{position:absolute;border-radius:50%;filter:blur(70px);opacity:.75;animation:drift 22s ease-in-out infinite alternate}
 .bgfx i:nth-child(1){width:46vw;height:46vw;background:#90bbee;left:-10vw;top:-8vw}
 .bgfx i:nth-child(2){width:38vw;height:38vw;background:#13febb;right:-8vw;top:18vh;animation-delay:-6s}
 .bgfx i:nth-child(3){width:34vw;height:34vw;background:#c4d8fa;left:30vw;bottom:-12vw;animation-delay:-12s}
+:root[data-theme=dark] .bgfx i{opacity:.3}:root[data-theme=dark] .bgfx i:nth-child(1){background:#3a6fb8}:root[data-theme=dark] .bgfx i:nth-child(2){background:#0fbf8f}:root[data-theme=dark] .bgfx i:nth-child(3){background:#4a5f8f}
 .bgfx b{position:absolute;inset:0;background-image:radial-gradient(light-dark(rgba(10,20,40,.06),rgba(255,255,255,.05)) 1px,transparent 1px);background-size:22px 22px}
 @keyframes drift{to{transform:translate(6vw,5vh) scale(1.12)}}
 @media(prefers-reduced-motion:reduce){.bgfx i{animation:none}*{transition:none!important}}
