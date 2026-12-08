@@ -420,12 +420,12 @@ const NEWS=[
  {d:'08',m:'พ.ย.',tag:'ภายใน',t:'อบรมการผลิตคอนเทนต์สั้นสำหรับเจ้าหน้าที่ทุกฝ่าย',p:'เรียนรู้การถ่ายและตัดต่อวิดีโอด้วยสมาร์ตโฟน'}];
 const TEAMS=['ทั้งหมด','บริหาร','ข่าวและสื่อมวลชน','สื่อดิจิทัล','ภาพและวิดีโอ','ออกแบบ'];
 const STAFF=[
- {n:'รัตน์รวี โภคฐิติยุกต์',r:'รักษาการผู้อำนวยการส่วนประชาสัมพันธ์และสื่อสารองค์กร',tm:'A.DCPC',x:'1001',img:'staff/rutravee.jpg'},
- {n:'ภัทรกร ถนอมรูป',r:'เจ้าหน้าที่นักประชาสัมพันธ์และสื่อสารองค์กร',tm:'CPC3',x:'1002',img:'staff/pattarakorn.jpg'},
- {n:'ปรางวิภา รอดจิตต์',r:'เจ้าหน้าที่นักประชาสัมพันธ์และสื่อสารองค์กร',tm:'CPC2',x:'1003',img:'staff/prangwipa.jpg'},
- {n:'ภาคภูมิ โทธานี',r:'เจ้าหน้าที่นักประชาสัมพันธ์และสื่อสารองค์กร',tm:'CPC1',x:'1004',img:'staff/phakbhumi.jpg'},
- {n:'ศุภวิชญ์ สังวิบุตร',r:'เจ้าหน้าที่นักประชาสัมพันธ์และสื่อสารองค์กร',tm:'CPC1',x:'1005',img:'staff/suphawit.jpg'},
- {n:'พรไพลิน กิตติธรรมโม',r:'เจ้าหน้าที่นักประชาสัมพันธ์และสื่อสารองค์กร',tm:'CPC1',x:'1006',img:'staff/pronpailin.jpg'}];
+ {n:'รัตน์รวี โภคฐิติยุกต์',r:'รักษาการผู้อำนวยการส่วนประชาสัมพันธ์และสื่อสารองค์กร',tm:'A.DCPC',x:'081-929-0427',img:'staff/rutravee.jpg'},
+ {n:'ภัทรกร ถนอมรูป',r:'เจ้าหน้าที่นักประชาสัมพันธ์และสื่อสารองค์กร',tm:'CPC3',x:'083-438-4464',img:'staff/pattarakorn.jpg'},
+ {n:'ปรางวิภา รอดจิตต์',r:'เจ้าหน้าที่นักประชาสัมพันธ์และสื่อสารองค์กร',tm:'CPC2',x:'089-463-9359',img:'staff/prangwipa.jpg'},
+ {n:'ภาคภูมิ โทธานี',r:'เจ้าหน้าที่นักประชาสัมพันธ์และสื่อสารองค์กร',tm:'CPC1',x:'080-979-6559',img:'staff/phakbhumi.jpg'},
+ {n:'ศุภวิชญ์ สังวิบุตร',r:'เจ้าหน้าที่นักประชาสัมพันธ์และสื่อสารองค์กร',tm:'CPC1',x:'080-466-3183',img:'staff/suphawit.jpg'},
+ {n:'พรไพลิน กิตติธรรมโม',r:'เจ้าหน้าที่นักประชาสัมพันธ์และสื่อสารองค์กร',tm:'CPC1',x:'096-141-9151',img:'staff/pronpailin.jpg'}];
 const ST={new:'รับเรื่อง',wip:'กำลังดำเนินการ',done:'เสร็จสิ้น',cancel:'ยกเลิก'};
 const TH_M=['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
 
@@ -437,9 +437,9 @@ $('#fbLink').href=FB_PAGE;
 
 let tf='ทั้งหมด';
 const drawTeam=()=>{
- $('#staff').innerHTML=STAFF.map(s=>`<div class="glass staff"><div class="av" style="overflow:hidden">${s.img?`<img src="${s.img}" alt="${s.n}" style="width:100%;height:100%;object-fit:cover;object-position:center 12%;display:block" onerror="this.replaceWith('${s.n.slice(0,1)}')">`:s.n.slice(0,1)}</div><h3>${s.n}</h3><div class="role">${s.r}</div><div class="meta">${s.tm}<br>โทรภายใน ${s.x}</div><a class="btn" href="#contact" data-to="${s.n}" style="margin-top:14px;min-height:40px">ติดต่อ</a></div>`).join('')};
+ $('#staff').innerHTML=STAFF.map(s=>`<div class="glass staff"><div class="av" style="overflow:hidden">${s.img?`<img src="${s.img}" alt="${s.n}" style="width:100%;height:100%;object-fit:cover;object-position:center 12%;display:block" onerror="this.replaceWith('${s.n.slice(0,1)}')">`:s.n.slice(0,1)}</div><h3>${s.n}</h3><div class="role">${s.r}</div><div class="meta">${s.tm}<br>เบอร์โทร ${s.x}</div><a class="btn" href="#contact" data-to="${s.n}" style="margin-top:14px;min-height:40px">ติดต่อ</a></div>`).join('')};
 drawTeam();
-$('#chan').innerHTML=[['tel','โทรศัพท์','02-000-0000 ต่อ 1001'],['mail','อีเมล','pr@example.dti.or.th'],['chat','LINE Official','@cpc-dti (ตัวอย่าง)'],['web','Facebook','facebook.com/dtithailand',FB_PAGE]].map(c=>`<a${c[3]?` href="${c[3]}" target="_blank" rel="noopener"`:''}><span class="ico">${svg(c[0])}</span><span><b>${c[1]}</b><small>${c[2]}</small></span></a>`).join('');
+$('#chan').innerHTML=[['tel','โทรศัพท์','0-2980-6688 ต่อ 1624'],['mail','อีเมล','dti.cpc@dti.or.th'],['chat','LINE Official','@cpc-dti (ตัวอย่าง)'],['web','Facebook','facebook.com/dtithailand',FB_PAGE]].map(c=>`<a${c[3]?` href="${c[3]}" target="_blank" rel="noopener"`:''}><span class="ico">${svg(c[0])}</span><span><b>${c[1]}</b><small>${c[2]}</small></span></a>`).join('');
 
 const reqF=$('#reqF');
 $('#grps').innerHTML=CAT.map(c=>`<fieldset class="q" id="g${c.k}"><legend>${c.n}. ${c.t} <i>*</i></legend><div class="opts">${c.it.map(t=>`<label><input type="checkbox" name="${c.k}" value="${t}">${t}</label>`).join('')}<label class="none"><input type="checkbox" name="${c.k}" value="${NONE}">${NONE}</label></div></fieldset>`).join('');
