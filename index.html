@@ -437,7 +437,7 @@ $('#fbLink').href=FB_PAGE;
 
 let tf='ทั้งหมด';
 const drawTeam=()=>{
- $('#staff').innerHTML=STAFF.map(s=>`<div class="glass staff"><div class="av">${s.img?`<img src="${s.img}" alt="${s.n}" onerror="this.replaceWith('${s.n.slice(0,1)}')">`:s.n.slice(0,1)}</div><h3>${s.n}</h3><div class="role">${s.r}</div><div class="meta">${s.tm}<br>โทรภายใน ${s.x}</div><a class="btn" href="#contact" data-to="${s.n}" style="margin-top:14px;min-height:40px">ติดต่อ</a></div>`).join('')};
+ $('#staff').innerHTML=STAFF.map(s=>`<div class="glass staff"><div class="av" style="overflow:hidden">${s.img?`<img src="${s.img}" alt="${s.n}" style="width:100%;height:100%;object-fit:cover;object-position:center 12%;display:block" onerror="this.replaceWith('${s.n.slice(0,1)}')">`:s.n.slice(0,1)}</div><h3>${s.n}</h3><div class="role">${s.r}</div><div class="meta">${s.tm}<br>โทรภายใน ${s.x}</div><a class="btn" href="#contact" data-to="${s.n}" style="margin-top:14px;min-height:40px">ติดต่อ</a></div>`).join('')};
 drawTeam();
 $('#chan').innerHTML=[['tel','โทรศัพท์','02-000-0000 ต่อ 1001'],['mail','อีเมล','pr@example.dti.or.th'],['chat','LINE Official','@cpc-dti (ตัวอย่าง)'],['web','Facebook','facebook.com/dtithailand',FB_PAGE]].map(c=>`<a${c[3]?` href="${c[3]}" target="_blank" rel="noopener"`:''}><span class="ico">${svg(c[0])}</span><span><b>${c[1]}</b><small>${c[2]}</small></span></a>`).join('');
 
