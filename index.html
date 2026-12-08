@@ -433,15 +433,13 @@ $('#svcCards').innerHTML=SVC.map(s=>`<a class="glass card" href="#service" data-
 $('#svcCards').addEventListener('click',e=>{const a=e.target.closest('[data-s]');if(!a)return;const m={photo:'บันทึกภาพนิ่ง',video:'บันทึกวิดีโอ'}[a.dataset.s];if(m){const c=document.querySelector(`#grps input[value="${m}"]`);if(c&&!c.checked){c.checked=true;c.dispatchEvent(new Event('change',{bubbles:true}))}}});
 /* ===== ตั้งค่าเพจ Facebook: เปลี่ยนลิงก์นี้เป็นเพจองค์กร ===== */
 const FB_PAGE='https://www.facebook.com/dtithailand';
-const LINE_OA='https://lin.ee/szBIqV8';
 $('#fbLink').href=FB_PAGE;
-$('#lineLink').href=LINE_OA;
 
 let tf='ทั้งหมด';
 const drawTeam=()=>{
  $('#staff').innerHTML=STAFF.map(s=>`<div class="glass staff"><div class="av" style="overflow:hidden">${s.img?`<img src="${s.img}" alt="${s.n}" style="width:100%;height:100%;object-fit:cover;object-position:center 12%;display:block" onerror="this.replaceWith('${s.n.slice(0,1)}')">`:s.n.slice(0,1)}</div><h3>${s.n}</h3><div class="role">${s.r}</div><div class="meta">${s.tm}<br>เบอร์โทร ${s.x}</div><a class="btn" href="#contact" data-to="${s.n}" style="margin-top:14px;min-height:40px">ติดต่อ</a></div>`).join('')};
 drawTeam();
-$('#chan').innerHTML=[['tel','โทรศัพท์','0-2980-6688 ต่อ 1623'],['mail','อีเมล','dti.cpc@dti.or.th'],['chat','LINE Official','@876hvumq',LINE_OA]],['web','Facebook','facebook.com/dtithailand',FB_PAGE]].map(c=>`<a${c[3]?` href="${c[3]}" target="_blank" rel="noopener"`:''}><span class="ico">${svg(c[0])}</span><span><b>${c[1]}</b><small>${c[2]}</small></span></a>`).join('');
+$('#chan').innerHTML=[['tel','โทรศัพท์','0-2980-6688 ต่อ 1623'],['mail','อีเมล','dti.cpc@dti.or.th'],['chat','LINE Official','@876hvumq'],['web','Facebook','facebook.com/dtithailand',FB_PAGE]].map(c=>`<a${c[3]?` href="${c[3]}" target="_blank" rel="noopener"`:''}><span class="ico">${svg(c[0])}</span><span><b>${c[1]}</b><small>${c[2]}</small></span></a>`).join('');
 
 const reqF=$('#reqF');
 $('#grps').innerHTML=CAT.map(c=>`<fieldset class="q" id="g${c.k}"><legend>${c.n}. ${c.t} <i>*</i></legend><div class="opts">${c.it.map(t=>`<label><input type="checkbox" name="${c.k}" value="${t}">${t}</label>`).join('')}<label class="none"><input type="checkbox" name="${c.k}" value="${NONE}">${NONE}</label></div></fieldset>`).join('');
