@@ -433,8 +433,8 @@ $('#svcCards').innerHTML=SVC.map(s=>`<a class="glass card" href="#service" data-
 $('#svcCards').addEventListener('click',e=>{const a=e.target.closest('[data-s]');if(!a)return;const m={photo:'บันทึกภาพนิ่ง',video:'บันทึกวิดีโอ'}[a.dataset.s];if(m){const c=document.querySelector(`#grps input[value="${m}"]`);if(c&&!c.checked){c.checked=true;c.dispatchEvent(new Event('change',{bubbles:true}))}}});
 /* ===== ตั้งค่าเพจ Facebook: เปลี่ยนลิงก์นี้เป็นเพจองค์กร ===== */
 const FB_PAGE='https://www.facebook.com/dtithailand';
-$('#fbLink').href=FB_PAGE;
 const LINE_OA='https://lin.ee/szBIqV8';
+$('#fbLink').href=FB_PAGE;
 $('#lineLink').href=LINE_OA;
 
 let tf='ทั้งหมด';
